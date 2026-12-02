@@ -67,6 +67,11 @@ impl Fingerprints {
             ContentType::Payload => 3,
             _ => return false,
         };
+        if view.content_type != ContentType::Trailer
+            && view.packet_id as usize >= FINGERPRINTED_PACKETS
+        {
+            return false;
+        }
         let mut hasher = DefaultHasher::new();
         hasher.write_u8(content);
         hasher.write(view.data);
