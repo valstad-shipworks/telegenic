@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.1 — 2026-12-02
+
+### Changed
+
+- The GVSP receiver hashes only the packets it fingerprints (the leader, the
+  first payload packets and the trailer) instead of every payload packet. The
+  other hashes were computed and thrown away; a 2048×1536 frame no longer pays
+  for hashing its whole payload.
+
 ## 2.0.4 — 2026-10-14
 
 ### Changed
